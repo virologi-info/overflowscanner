@@ -9,6 +9,9 @@ A set of lightweight, dependency-free **defensive** security scanners written in
 | `apk-scan.py` | Android APK | DEX/manifest structure, signature (v1 + v2/v3), buffer overflow (HIGH/MED), DLL/APC/hook injection, vulnerability classes (format string, off-by-one, integer/alloc), kernel/Native API, ROP/shellcode opcode patterns, alloc+copy patterns, repackaging |
 | `exe-scan.py` | Windows EXE/PE (DLL/SYS) | PE structure (PE32/PE64), import table, protection flags (ASLR/DEP/SEH/CFG), Authenticode, buffer overflow, injection, kernel/Native API, kernel privesc, signed-driver abuse, opcode patterns, alloc+copy |
 | `dmg-scan.py` | macOS DMG / Mach-O | Mounts DMG (read-only), scans all Mach-O binaries (incl. universal/x86+ARM), Mach-O imports, linked dylibs, code section, buffer overflow, injection, kernel APIs, opcode patterns |
+| `pkg-scan.py` | npm / pip / go / ruby dependencies | Detects malicious / typosquatted / combosquatted packages and suspicious versions in dependency files (supply-chain defense) |
+| `desync-scan.py` | HTTP request smuggling | Detects CL.TE / TE.CL / CL.CL / TE.TE desync indicators in raw requests and reverse-proxy configs (offline header analysis) |
+| `secret-scan.py` | files / git staged changes | Detects leaked credentials (AWS, GitHub, Stripe, JWT, DB URIs, private keys); usable as a pre-commit hook |
 
 ## Key features (shared design)
 
@@ -38,6 +41,16 @@ python3 exe-scan.py app.exe [--report out.json]
 
 # Scan a macOS DMG (mounts read-only, scans Mach-O binaries)
 python3 dmg-scan.py app.dmg [--report out.json]
+
+# Scan dependency files for suspicious/malicious packages
+python3 pkg-scan.py package.json requirements.txt [--dir folder]
+
+# Detect HTTP request smuggling / desync indicators (offline analysis)
+python3 desync-scan.py request.txt [--config nginx.conf]
+
+# Scan for leaked secrets (exit 1 blocks commit)
+python3 secret-scan.py . --report secrets.json
+python3 secret-scan.py --git .   # scan staged changes (pre-commit)
 ```
 
 ## Examples
