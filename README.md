@@ -57,7 +57,7 @@ python3 secret-scan.py --git .   # scan staged changes (pre-commit)
 
 ```bash
 python3 apk-scan.py id.co.appsname.name.apk
-python3 exe-scan.py FileInstaller.exe --report gram_exe.json
+python3 exe-scan.py FileInstaller.exe --report filein_exe.json
 python3 dmg-scan.py Fileapps.dmg
 ```
 
