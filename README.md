@@ -43,7 +43,7 @@ python3 dmg-scan.py app.dmg [--report out.json]
 ## Examples
 
 ```bash
-python3 apk-scan.py id.co.bni.yapcustomer.apk
+python3 apk-scan.py id.co.appsname.name.apk
 python3 exe-scan.py GrammarlyInstaller.exe --report gram_exe.json
 python3 dmg-scan.py Grammarly.dmg
 ```
