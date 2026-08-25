@@ -1,0 +1,38 @@
+# ===== SECRETS & CREDENTIALS (JANGAN PERNAH COMMIT) =====
+token.txt
+*.token
+*.key
+*.pem
+*.p12
+*.jks
+.env
+*.env
+
+# ===== FILE BINARY / INSTALLER BESAR =====
+*.apk
+*.apks
+*.aab
+*.dmg
+*.exe
+*.iso
+*.zip
+*.rar
+*.7z
+*.bin
+*.dll
+*.so
+
+# ===== FILE UJI / PAYLOAD =====
+test-files/
+apk-extract/
+
+# ===== PYTHON =====
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== macOS =====
+.DS_Store
+
+# ===== LAPORAN / HASIL =====
+Laporan_*.pdf
